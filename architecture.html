@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใจดี (Jaidee) · 项目架构图</title>
+<style>
+  :root{
+    --bg:#0f1020; --bg2:#16172e; --card:#1c1d38; --card2:#23244a;
+    --line:#34365f; --txt:#e9e9f5; --sub:#a7a9c9; --mut:#7c7ea6;
+    --gold:#f5c563; --gold2:#e0a93f; --rose:#e98aa6; --teal:#6fd6c4;
+    --violet:#9d8cff; --green:#7fd99a; --red:#ff8b8b;
+    --r:16px; --sh:0 8px 28px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:radial-gradient(1200px 700px at 70% -10%,#252648 0,var(--bg) 55%);
+    color:var(--txt);font-family:-apple-system,"PingFang SC","Segoe UI",Roboto,sans-serif;
+    line-height:1.55;padding:40px 20px 80px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  header.hero{text-align:center;margin-bottom:44px}
+  .badge{display:inline-block;font-size:13px;letter-spacing:2px;color:var(--gold);
+    border:1px solid var(--gold2);border-radius:999px;padding:5px 16px;margin-bottom:18px;opacity:.9}
+  h1{font-size:42px;margin:0 0 8px;font-weight:800;
+    background:linear-gradient(90deg,#fff,var(--gold) 60%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:var(--sub);font-size:17px;max-width:760px;margin:10px auto 0}
+  .meta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:7px 15px;font-size:13px;color:var(--sub)}
+  .pill b{color:var(--txt)}
+
+  section{margin:40px 0}
+  .sec-title{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin:0 0 20px}
+  .sec-title .dot{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+  .sec-title small{font-weight:400;color:var(--mut);font-size:13px;letter-spacing:1px}
+
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:880px){.g3,.g4,.g2{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);
+    border-radius:var(--r);padding:20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+  .card .ico{font-size:24px;margin-bottom:10px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--sub);font-size:13.5px}
+  .card .tag{position:absolute;top:14px;right:14px;font-size:11px;color:var(--mut);
+    border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+
+  /* flow */
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;justify-content:center}
+  .step{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px;text-align:center;position:relative}
+  .step .n{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1505;
+    font-weight:800;font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+  .step h4{margin:8px 0 4px;font-size:14px}
+  .step p{margin:0;font-size:12px;color:var(--mut)}
+  .arrow{align-self:center;color:var(--gold);font-size:22px;padding:0 6px}
+  @media(max-width:880px){.arrow{transform:rotate(90deg)}}
+
+  /* layered architecture */
+  .layer{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;
+    background:var(--card);position:relative}
+  .layer .lbl{position:absolute;left:-1px;top:-1px;background:var(--card2);color:var(--gold);
+    font-size:11px;letter-spacing:1px;padding:5px 12px;border-radius:14px 0 14px 0;border:1px solid var(--line)}
+  .layer .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .chip{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:8px 13px;font-size:13px}
+  .chip b{color:var(--gold)}
+  .chip span{color:var(--mut);font-size:11.5px;display:block;margin-top:2px}
+  .layer.fe{border-color:#3a4a6f}.layer.api{border-color:#5a4a6f}
+  .layer.svc{border-color:#4a6f5a}.layer.data{border-color:#6f5a4a}.layer.ext{border-color:#6f4a4a}
+
+  .conn{text-align:center;color:var(--mut);font-size:18px;margin:-6px 0 8px}
+
+  /* data flow box */
+  .df{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 20px}
+  .df li{padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--sub);display:flex;gap:12px}
+  .df li:last-child{border:0}
+  .df li .k{color:var(--gold);font-weight:700;min-width:22px}
+  .df b{color:var(--txt)}
+
+  .note{background:linear-gradient(160deg,#2a1d22,#1c1530);border:1px solid #5a3a4a;border-radius:14px;
+    padding:16px 20px;color:var(--rose);font-size:13.5px;margin-top:18px}
+  .note b{color:#ffc0d2}
+  .safety{border-color:#5a3a3a;background:linear-gradient(160deg,#2a1a1a,#1c1530);color:#ffb3b3}
+
+  footer{text-align:center;color:var(--mut);font-size:12px;margin-top:50px}
+  .kpi{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge">移动端优先 · 响应式 Web 应用</div>
+    <h1>ใจดี (Jaidee)</h1>
+    <div class="tagline">面向泰国用户的 <b style="color:var(--gold)">泰语 AI 命理解读 + 情绪陪伴</b> Web 应用：在情绪低谷时打开网页，说出处境，AI 给出"像在说我"的个性化解读，并用本地佛教功德/祈愿语境（สาธุ）温柔承接情绪。</div>
+    <div class="meta-row">
+      <span class="pill">定位 · <b>命理陪伴，非算命预测</b></span>
+      <span class="pill">阶段 · <b>MVP / V1 验证期</b></span>
+      <span class="pill">默认语言 · <b>泰语</b>（可切中文）</span>
+      <span class="pill">数据源 · <b>TikTok 2548 条有效评论</b></span>
+    </div>
+  </header>
+
+  <!-- 是什么 / 用户 / 定位 -->
+  <section>
+    <div class="sec-title"><span class="dot"></span>它是什么 · 给谁 · 怎么定位 <small>WHAT / WHO / POSITIONING</small></div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">WHAT</span>
+        <div class="ico">🔮</div>
+        <h3>是什么</h3>
+        <p>移动优先的响应式 Web 应用。在手机浏览器里像 App 一样用，桌面自适应。用 AI 即时生成贴合个人处境的泰语解读 + 可追问的陪伴对话。</p>
+      </div>
+      <div class="card">
+        <span class="tag">WHO</span>
+        <div class="ico">🧑‍🤝‍🧑</div>
+        <h3>目标用户</h3>
+        <p>泰语用户中<b style="color:var(--gold)">情绪低谷的重度群体</b>——自述独自承担家庭 / 感情 / 经济压力（"独自带娃""一个人扛""撑不下去"）。场景：深夜独处、想倾诉、求被理解。</p>
+      </div>
+      <div class="card">
+        <span class="tag">POSITION</span>
+        <div class="ico">🪷</div>
+        <h3>差异化定位</h3>
+        <p>① <b style="color:var(--gold)">个性化深度解读</b>，比泛泛 TikTok 视频更戳个人；② <b style="color:var(--gold)">本地佛教功德 / 祈愿框架</b>（สาธุ），国际占卜产品难照搬的文化壁垒。</p>
+      </div>
+    </div>
+    <div class="note">
+      ⚠️ <b>最高风险假设</b>：付费意愿在原始数据中<b>零信号</b>。V1 首要目标是验证"被说中"共鸣率 + 付费意愿，而非堆功能 —— 只埋一个可观测的付费探针。
+    </div>
+  </section>
+
+  <!-- 核心功能 -->
+  <section>
+    <div class="sec-title"><span class="dot"></span>核心功能 <small>V1 最小闭环 · 3 个核心功能</small></div>
+    <div class="grid g3">
+      <div class="card" style="border-color:var(--gold2)">
+        <span class="tag">P0-1</span>
+        <div class="ico">✨</div>
+        <h3>AI 泰语个性化解读</h3>
+        <p>输入处境 → AI 流式逐字生成"像在说我"的泰语占卜式解读。<span class="kpi">30 秒内见首字</span>，复述处境与情绪而非通用模板。</p>
+      </div>
+      <div class="card" style="border-color:var(--gold2)">
+        <span class="tag">P1-1</span>
+        <div class="ico">💬</div>
+        <h3>可追问的陪伴对话</h3>
+        <p>解读后可继续聊，AI 以<b>共鸣 + 打气</b>承接上文语境，多轮流式回复。不再预测，只做情绪陪伴。</p>
+      </div>
+      <div class="card" style="border-color:var(--gold2)">
+        <span class="tag">P0-2</span>
+        <div class="ico">🙏</div>
+        <h3>功德 / 祈愿语境</h3>
+        <p>解读结尾自带祈愿语，提供一次"祈愿（สาธุ）"轻仪式互动，状态被记录（已祈愿不可重复）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心用户流程 -->
+  <section>
+    <div class="sec-title"><span class="dot"></span>核心用户流程 <small>≤ 5 步闭环</small></div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><h4>打开网页</h4><p>手机浏览器即开即用</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">2</span><h4>输入处境</h4><p>泰语自由文本倾诉</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">3</span><h4>流式解读</h4><p>AI 逐字生成个性化解读</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">4</span><h4>祈愿结尾</h4><p>功德 / 祈愿语境承接</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">5</span><h4>追问 / 保存 / 祈愿</h4><p>继续陪伴对话</p></div>
+    </div>
+  </section>
+
+  <!-- 底层架构 -->
+  <section>
+    <div class="sec-title"><span class="dot"></span>底层技术架构 <small>Next.js 全栈 · 分层视图</small></div>
+
+    <div class="layer fe">
+      <span class="lbl">① 前端 / 表现层</span>
+      <div class="row">
+        <span class="chip"><b>Next.js 14 App Router</b><span>[locale] th/zh 语言段</span></span>
+        <span class="chip"><b>TypeScript 5.4</b><span>全栈类型安全</span></span>
+        <span class="chip"><b>Tailwind + shadcn/ui</b><span>移动优先响应式 375px</span></span>
+        <span class="chip"><b>next-intl</b><span>泰语默认 / 中文切换</span></span>
+        <span class="chip"><b>页面</b><span>首页 · reading/[id] · history · settings</span></span>
+        <span class="chip"><b>组件</b><span>ReadingStream · CompanionChat · BlessingAction</span></span>
+      </div>
+    </div>
+
+    <div class="layer" style="border-color:#4a4a6f">
+      <span class="lbl">② 状态层</span>
+      <div class="row">
+        <span class="chip"><b>Zustand · sessionStore</b><span>当前会话（临时）</span></span>
+        <span class="chip"><b>Zustand · settingsStore</b><span>AI 配置 + 语言（localStorage 持久化）</span></span>
+        <span class="chip"><b>useReadingStream</b><span>封装流式解读 hook</span></span>
+      </div>
+    </div>
+
+    <div class="conn">↕ 仅服务端持有 API Key</div>
+
+    <div class="layer api">
+      <span class="lbl">③ API / 服务端层（保护 Key）</span>
+      <div class="row">
+        <span class="chip"><b>/api/reading</b><span>解读生成 · streamText 流式 · 30s 超时</span></span>
+        <span class="chip"><b>/api/chat</b><span>陪伴对话 · 依赖解读 contextSummary</span></span>
+        <span class="chip"><b>lib/safety.ts</b><span>自伤信号检查（前置闸门）</span></span>
+        <span class="chip"><b>lib/prompts.ts</b><span>System / User Prompt 模板</span></span>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="layer ext" style="margin:0">
+        <span class="lbl">④ AI 能力层（外部）</span>
+        <div class="row">
+          <span class="chip"><b>Vercel AI SDK 3.3</b><span>streamText + 流式响应</span></span>
+          <span class="chip"><b>Anthropic Claude</b><span>默认 haiku-4-5 · 泰语共情佳</span></span>
+          <span class="chip"><b>provider 可切换</b><span>openai / custom baseUrl</span></span>
+        </div>
+      </div>
+      <div class="layer data" style="margin:0">
+        <span class="lbl">⑤ 数据 / 持久化层</span>
+        <div class="row">
+          <span class="chip"><b>Supabase (Postgres)</b><span>认证 + RLS 行级安全</span></span>
+          <span class="chip"><b>表</b><span>profiles · readings · messages</span></span>
+          <span class="chip"><b>localStorage</b><span>未登录暂存 + AI 配置</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="conn" style="margin-top:14px">⚙️ 部署</div>
+    <div class="layer" style="border-color:#3a5a4a;text-align:center">
+      <span class="chip" style="margin:0 auto"><b>Vercel</b><span>与 Next.js 零配置集成 · 免费层够 MVP 验证期</span></span>
+    </div>
+  </section>
+
+  <!-- 数据流向 + 数据模型 -->
+  <section>
+    <div class="grid g2">
+      <div>
+        <div class="sec-title"><span class="dot"></span>数据流向 <small>DATA FLOW</small></div>
+        <ul class="df" style="list-style:none;margin:0">
+          <li><span class="k">1</span><span>用户输入处境 → <b>/api/reading</b> 流式生成 → 前端拿到完整 content</span></li>
+          <li><span class="k">2</span><span>生成 <b>summary</b>（供 chat 上下文 & 历史卡片）</span></li>
+          <li><span class="k">3</span><span>已登录 → 写入 <b>readings</b>；未登录 → 存 localStorage</span></li>
+          <li><span class="k">4</span><span>追问对话 → <b>/api/chat</b> → 每条写入 <b>messages</b></span></li>
+          <li><span class="k">5</span><span>历史页 → 按 createdAt 倒序查询当前用户 readings</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sec-title"><span class="dot"></span>数据模型 <small>ENTITIES</small></div>
+        <ul class="df" style="list-style:none;margin:0">
+          <li><span class="k">▸</span><span><b>Profile</b> 用户档案（扩展 auth.users）<br><span style="color:var(--mut);font-size:12px">id · displayName · preferredLocale</span></span></li>
+          <li><span class="k">└</span><span><b>Reading</b> 一次解读 · <i style="color:var(--teal)">1 → 多</i><br><span style="color:var(--mut);font-size:12px">situation · content · summary · locale · blessed</span></span></li>
+          <li><span class="k">&nbsp;&nbsp;└</span><span><b>Message</b> 陪伴消息 · <i style="color:var(--teal)">1 → 多</i><br><span style="color:var(--mut);font-size:12px">role(user/assistant) · content</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="note safety">
+      🛟 <b>安全护栏（跨功能强制）</b>：当输入含自伤 / 绝望信号时，<b>不出占卜</b>，改显示关怀文案 + 泰国心理援助资源；AI 失败连续 2 次 → 预置温柔兜底安慰语（明确标注非占卜）。
+    </div>
+  </section>
+
+  <footer>
+    ใจดี (Jaidee) · 泰国本地化命理陪伴 · 证据等级 🟡（基于 TikTok 单平台数据，结论用于形成假设而非定量定论）<br>
+    架构图依据：PRD / 01-overview · 02-tech-stack · 05-ai-capabilities · 06-data-model · BRD / MRD
+  </footer>
+
+</div>
+</body>
+</html>

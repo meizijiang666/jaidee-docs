@@ -1,0 +1,26 @@
+# === 通用 ===
+.DS_Store
+*.log
+.env
+.env.*
+
+# 构建产物
+build/
+dist/
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# === Node（覆盖将来可能的本地依赖） ===
+node_modules/
+.next/
+npm-debug.log*
+
+# === 嵌套的已实现 App，自带独立 git 仓库，由其自身管理 ===
+jaidee/
+
+# === 模板脚手架，不纳入本工作区版本管理 ===
+claude-project-template/
